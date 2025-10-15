@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Responsive Web Page</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    header, main, footer {
+      padding: 20px;
+      text-align: center;
+    }
+
+    header {
+      background-color: #4CAF50;
+      color: white;
+    }
+
+    main {
+      background-color: #f4f4f4;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .card {
+      background-color: white;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      padding: 15px;
+      width: 300px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    footer {
+      background-color: #222;
+      color: white;
+    }
+
+    @media (max-width: 599px) {
+      main {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .card {
+        width: 90%;
+      }
+
+      body {
+        font-size: 14px;
+      }
+    }
+
+    @media (min-width: 600px) and (max-width: 899px) {
+      main {
+        flex-wrap: nowrap;
+        justify-content: space-around;
+      }
+
+      .card {
+        width: 45%;
+      }
+
+      body {
+        font-size: 16px;
+      }
+    }
+
+    @media (min-width: 900px) {
+      main {
+        justify-content: space-between;
+      }
+
+      .card {
+        width: 30%;
+      }
+
+      body {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Responsive Design Example</h1>
+  </header>
+  <main>
+    <div class="card">
+      <h2>Card 1</h2>
+      <p>This card adjusts its width based on the screen size.</p>
+    </div>
+    <div class="card">
+      <h2>Card 2</h2>
+      <p>Resize the browser window to see the layout change.</p>
+    </div>
+    <div class="card">
+      <h2>Card 3</h2>
+      <p>Media queries make this page responsive.</p>
+    </div>
+  </main>
+  <footer>
+    <p>© 2025 Your Website</p>
+  </footer>
+</body>
+</html>

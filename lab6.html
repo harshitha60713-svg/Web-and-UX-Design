@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Two Column Layout with Floats and Grid</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    .row {
+      width: 100%;
+      clear: both;
+    }
+
+    [class*="col-"] {
+      float: left;
+      padding: 10px;
+    }
+
+    .col-8 {
+      width: 66.66%;
+      background-color: #a4ca18;
+    }
+
+    .col-4 {
+      width: 33.33%; 
+      background-color: #44b111;
+    }
+
+    
+    .row::after {
+      content: "";
+      display: table;
+      clear: both;
+    }
+
+    .box {
+      padding: 20px;
+      border: 1px solid #85830b;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="row">
+    <div class="col-8 box">
+      <h2>Main Content</h2>
+      <p>This is the main content area. It spans 8 out of 12 columns.</p>
+    </div>
+
+    <div class="col-4 box">
+      <h2>Sidebar</h2>
+      <p>This is the sidebar area. It spans 4 o
