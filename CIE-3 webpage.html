@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile Page</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background-color: #f4f4f9;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      padding: 10px;
+      text-align: center;
+      border: 1px solid #ddd;
+    }
+    th {
+      background-color: #4CAF50;
+      color: white;
+    }
+    td {
+      background-color: #f9f9f9;
+    }
+    caption {
+      font-size: 1.5em;
+      margin: 10px;
+    }
+     #contactForm input, #contactForm textarea {
+      width: 99%;
+      margin: 9px 0;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #beb2d7;
+      font-size: 1em;
+      outline: none;
+      background: #faf6fe;
+      font-family: inherit;
+    }
+    #contactForm button {
+      background: var(--main);
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      padding: 13px 0;
+      cursor: pointer;
+      width: 100%;
+      font-size: 1.1em;
+      font-weight: bold;
+      margin: 10px 0 0 0;
+      box-shadow: 0 2px 7px #ff6f6130;
+      transition: background 0.22s;
+    }
+    #contactForm button:hover {
+      background: var(--accent);
+    }
+    footer {
+      text-align: center;
+      background: var(--accent);
+      color: #fff;
+      padding: 16px 0;
+      margin-top: 40px;
+      letter-spacing: 0.6px;
+      border-radius: 0 0 16px 16px;
+      font-size: 1.02em;
+    }
+    </style>
+</head>
+<body>
+  <header style="text-align: center; background-color: #64a1f0; color: white; padding: 10px;">
+    <h1>My Profile</h1>
+  </header>
+  <section style="max-width: 800px; margin: 20px auto; padding: 20px; background-color: #f4f4f4; border-radius: 8px;">
+    <div style="text-align: center;">
+      <img src="https://cdn2.f-cdn.com/contestentries/1440473/30778261/5bdd02db9ff4c_thumb900.jpg" alt="Profile Picture" style="width: 150px; height: 150px; border-radius: 50%;">
+      <h2>Harshitha J</h2>
+    </div>
+    </section>
+    <section>
+      <h3>Bio</h3>
+      <p>I am a student at RV University pursuing BCA(HONS)</p>
+      <p>I completed my PU at SKCH PU College and my schooling at Evershine English School</p>
+    </section>
+    <section>
+      <h3>Contact pages</h3>
+      <ul>
+        <li>Email : harshithajbca25@rvu.edu.in</li>
+        <li><a href="https://linkedin.com/in/harshitha" target="_blank">LinkedIn</a></li>
+        <li><a href="https://github.com/harshitha" target="_blank">GitHub</a></li>
+      </ul>
+      <h1>Projects</h1>
+      <table>
+        <thead>
+      <tr>
+        <th>Project Name</th>
+        <th>Tools</th>
+        <th>Year</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>ATM machine</td>
+        <td>C programming looping constructs</td>
+        <td>2025</td>
+      </tr>
+      <tr>
+        <td>E-commerce website</td>
+        <td>HTML,CSS,javascript</td>
+        <td>2025</td>
+        </tr>
+        </tbody>
+      </table>
+      </section>
+      <section id="contact">
+    <h2>Contact Me</h2>
+    <form id="contactForm">
+      <input type="text" placeholder="Your Name" required />
+      <input type="email" placeholder="Your Email" required />
+      <textarea placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+    <p id="formMessage"></p>
+  </section>                                     
+      <script>
+    document.getElementById('contactForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = e.target.querySelector('input[type="text"]').value.trim();
+      const formMessage = document.getElementById('formMessage');
+      if(!name) {
+        formMessage.textContent = "Please fill out all fields!";
+        formMessage.style.color = "#ff6f61";
+        return;
+      }
+      formMessage.textContent = "Thank you, " + name + "! Your message is sent 🎉";
+      formMessage.style.color = "#448aff";
+      e.target.reset();
+    });
+  </script>
+  </body>
+  </html>
+
+
+
