@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Harshitha's Interactive Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --main: #ff6f61;
+      --accent: #582a5c;
+      --bg: #f9f3f3;
+      --card: #ffffff;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--accent);
+      font-family: 'Quicksand', 'Arial', sans-serif;
+      transition: background 0.5s;
+    }
+    /* Animated Blob Header */
+    .header-shape {
+      position: absolute;
+      width: 100vw;
+      height: 240px;
+      left: 0; top: 0;
+      z-index: -1;
+      overflow: hidden;
+    }
+    .header-shape svg {
+      width: 100%; height: 100%;
+      display: block;
+      animation: blobmove 5s infinite alternate ease-in-out;
+    }
+    @keyframes blobmove {
+      0% {transform: scaleX(1);}
+      100% {transform: scaleX(1.1);}
+    }
+    header {
+      padding: 60px 0 28px 0;
+      text-align: center;
+      position: relative;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.8em;
+      color: var(--main);
+      letter-spacing: 2px;
+      font-weight: bold;
+      animation: popin 1s;
+    }
+    @keyframes popin {
+      0% { opacity:0; transform:scale(0.9);}
+      100% { opacity:1; transform:scale(1);}
+    }
+    .switch-theme-btn {
+      position: absolute;
+      right: 24px; top: 24px;
+      background: var(--main);
+      border: none;
+      color: #fff;
+      border-radius: 18px;
+      padding: 7px 18px;
+      font-size: 0.98em;
+      cursor: pointer;
+      transition: background 0.3s;
+      box-shadow: 0 1px 4px #ffd5d1a8;
+    }
+    .switch-theme-btn:hover {
+      background: var(--accent);
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      margin: 30px 0 0 0;
+      padding: 0;
+      gap: 32px;
+      font-size: 1.3em;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--accent);
+      border-bottom: 2px solid var(--main);
+      padding-bottom: 2px;
+      transition: color .2s, border .2s;
+    }
+    nav a:hover {
+      color: var(--main);
+      border-bottom: 2px solid var(--accent);
+      font-weight: bold;
+    }
+
+    /* Profile container for centering picture and name */
+    .profile-container {
+      display: flex;
+      justify-content: center;
+      margin-top: 140px; /* position below the blob header */
+    }
+    .profile-container img {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    /* Cards & Sections styles */
+    section {
+      background: var(--card);
+      box-shadow: 0 2px 8px #ff6f6126;
+      border-radius: 20px;
+      max-width: 620px;
+      margin: 38px auto;
+      padding: 38px 28px;
+      animation: fadein 1.2s;
+      position: relative;
+      z-index: 1;
+    }
+    @keyframes fadein {0%{opacity:0; transform:translateY(25px);}100%{opacity:1; transform:translateY(0);}}
+    section h2 {
+      margin-top: 0;
+      color: var(--main);
+      letter-spacing: 1px;
+      font-size: 2em;
+    }
+
+    /* About Me Typing effect */
+    .typing-text {
+      font-size: 1.06em;
+      font-family: 'Consolas', 'monospace';
+      display: inline-block;
+      white-space: nowrap;
+      overflow: hidden;
+      border-right: .15em solid var(--accent);
+      animation: typing 3s steps(32, end), blink-caret .75s step-end infinite;
+      max-width: 100%;
+    }
+    @keyframes typing {
+      from { width: 0 }
+      to { width: 100% }
+    }
+    @keyframes blink-caret {
+      from, to { border-color: transparent }
+      50% { border-color: var(--accent); }
+    }
+
+    /* Skills icons */
+    .skills-box {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+    .skill-icon {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px 12px;
+      background: linear-gradient(135deg, #ffe1e5 0%, #eee6fa 100%);
+      border-radius: 18px;
+      box-shadow: 0 2px 8px #fa6f614b;
+      cursor: pointer;
+      transition: transform .2s;
+      min-width: 70px;
+      font-size: 1.1em;
+      font-weight: 600;
+    }
+    .skill-icon svg {
+      margin-bottom: 6px;
+      width: 32px; height: 32px;
+    }
+    .skill-icon:hover {
+      transform: scale(1.14) rotate(-6deg);
+      background: linear-gradient(135deg, #ffd4ed 40%, #e1eaff 90%);
+    }
+
+    /* Projects carousel */
+    .carousel {
+      display: flex;
+      overflow-x: auto;
+      gap: 17px;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 10px;
+      margin: 23px 0;
+    }
+    .carousel::-webkit-scrollbar {height: 0;}
+    .project-card {
+      background: #fff4f7;
+      padding: 16px 24px;
+      border-radius: 13px;
+      box-shadow: 0 1px 4px #ff6f6140;
+      scroll-snap-align: start;
+      min-width: 175px;
+      font-size: 0.97em;
+      transition: box-shadow 0.19s;
+    }
+    .project-card:hover {
+      box-shadow: 0 3px 22px #fa6f6119;
+      border: 1px solid #ff6f61;
+    }
+
+    /* Contact form styling */
+    #contactForm input, #contactForm textarea {
+      width: 99%;
+      margin: 9px 0;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #beb2d7;
+      font-size: 1em;
+      outline: none;
+      background: #faf6fe;
+      font-family: inherit;
+    }
+    #contactForm button {
+      background: var(--main);
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      padding: 13px 0;
+      cursor: pointer;
+      width: 100%;
+      font-size: 1.1em;
+      font-weight: bold;
+      margin: 10px 0 0 0;
+      box-shadow: 0 2px 7px #ff6f6130;
+      transition: background 0.22s;
+    }
+    #contactForm button:hover {
+      background: var(--accent);
+    }
+    footer {
+      text-align: center;
+      background: var(--accent);
+      color: #fff;
+      padding: 16px 0;
+      margin-top: 40px;
+      letter-spacing: 0.6px;
+      border-radius: 0 0 16px 16px;
+      font-size: 1.02em;
+    }
+    @media(max-width: 605px){
+      header {padding: 35px 0 14px 0;}
+      nav ul {font-size: 1em; gap: 14px;}
+      section {padding: 12px;}
+      .skills-box {gap: 12px;}
+      .carousel {gap: 10px;}
+      .project-card {padding: 12px;}
+      .header-shape {height:150px;}
+      .profile-container {margin-top: 100px;}
+      .profile-container img {width: 80px; height: 80px;}
+    }
+  </style>
+</head>
+<body>
+  <div class="header-shape">
+    <svg viewBox="0 0 1100 240"><path fill="#ff6f61" d="M158.9,-23.3C236.3,-41.5,345.4,7.3,445.1,19.9C544.8,32.6,635.1,9.1,752.1,16.7C869,24.4,1012.7,62.9,1080.9,74.8C1149.2,86.8,1142,72.2,1045.4,47.6C948.9,23.1,763,-11.4,640.2,-29.4C517.3,-47.4,458.6,-48.8,351.9,-49.2C245.2,-49.7,158.9,-23.3,158.9,-23.3Z" /></svg>
+  </div>
+
+  <div class="profile-container">
+    <img src="https://cdn2.f-cdn.com/contestentries/1440473/30778261/5bdd02db9ff4c_thumb900.jpg" alt="Profile Picture" />
+  </div>
+
+  <header>
+    <h1>Harshitha J</h1>
+    <button class="switch-theme-btn" id="themebtn">Switch Theme</button>
+    <nav>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <div class="typing-text" id="typeAbout"></div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills-box">
+      <div class="skill-icon" title="C Programming">C Language</div>
+      <div class="skill-icon" title="HTML & CSS">HTML &amp; CSS</div>
+      <div class="skill-icon" title="JavaScript">JavaScript</div>
+      <div class="skill-icon" title="Math & Logic">Math Logic</div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Sample Projects</h2>
+    <div class="carousel">
+      <div class="project-card">Matrix Calculator in C</div>
+      <div class="project-card">Personal Profile Webpage</div>
+      <div class="project-card">ATM Simulation</div>
+      <div class="project-card">Number Guessing Game</div>
+      <div class="project-card">Pattern Solver</div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <form id="contactForm">
+      <input type="text" placeholder="Your Name" required />
+      <input type="email" placeholder="Your Email" required />
+      <textarea placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+    <p id="formMessage"></p>
+  </section>
+
+  <footer>
+    Copyright © 2025 Harshitha J | Distinct Creative Portfolio Lab
+  </footer>
+
+  <script>
+    // Theme toggle
+    let themeToggled = false;
+    document.getElementById('themebtn').onclick = function() {
+      if (!themeToggled) {
+        document.documentElement.style.setProperty('--main', '#448aff');
+        document.documentElement.style.setProperty('--accent', '#11325d');
+        document.documentElement.style.setProperty('--bg', '#e3efff');
+        themeToggled = true;
+        this.textContent = "Switch Theme";
+      } else {
+        document.documentElement.style.setProperty('--main', '#ff6f61');
+        document.documentElement.style.setProperty('--accent', '#582a5c');
+        document.documentElement.style.setProperty('--bg', '#f9f3f3');
+        themeToggled = false;
+        this.textContent = "Switch Theme";
+      }
+    };
+    // Typewriter effect
+    const aboutText = "Aspiring coder & learner | Student of RV University | Specializing in creative web, C programming, and logical puzzles!";
+    let i = 0;
+    const typeInterval = setInterval(() => {
+      const el = document.getElementById('typeAbout');
+      el.textContent = aboutText.slice(0, i++);
+      if(i > aboutText.length) clearInterval(typeInterval);
+    }, 44);
+
+    // Contact form message
+    document.getElementById('contactForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = e.target.querySelector('input[type="text"]').value.trim();
+      const formMessage = document.getElementById('formMessage');
+      if(!name) {
+        formMessage.textContent = "Please fill out all fields!";
+        formMessage.style.color = "#ff6f61";
+        return;
+      }
+      formMessage.textContent = "Thank you, " + name + "! Your message is sent 🎉";
+      formMessage.style.color = "#448aff";
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
