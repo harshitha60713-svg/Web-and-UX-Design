@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AURA — Event Management & Décor</title>
+  <meta name="description" content="Premium event décor & management for weddings, birthdays, anniversaries, corporate events and themed parties.">
+  <meta property="og:title" content="AURA — Event Management & Décor">
+  <meta property="og:description" content="We create memorable, beautifully designed events. Book a free consultation today.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#111111">
+  <style>
+    :root{
+      --gold:#c59d3e;
+      --bg:#ffffff;
+      --text:#111;
+      --muted:#666;
+      --accent:#c59d3e;
+      --card-shadow: 0 6px 18px rgba(17,17,17,0.06);
+      --max-width:1200px;
+      --radius:14px;
+    }
+    *{box-sizing:border-box}
+    body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Helvetica Neue',Arial; margin:0; color:var(--text); background:var(--bg); -webkit-font-smoothing:antialiased}
+    a{color:inherit; text-decoration:none}
+    .container{max-width:var(--max-width); margin:0 auto; padding:24px}
+
+    /* Header */
+    header{position:sticky; top:0; backdrop-filter:blur(6px); background:linear-gradient(rgba(255,255,255,0.6), rgba(255,255,255,0.3)); z-index:50; border-bottom:1px solid rgba(0,0,0,0.04)}
+    .nav{display:flex; align-items:center; justify-content:space-between; gap:12px}
+    .brand{display:flex; align-items:center; gap:12px}
+    .logo{width:48px; height:48px; background:linear-gradient(135deg,var(--gold),#ffd27a); border-radius:10px; display:grid; place-items:center; color:#111; font-weight:700}
+    nav a{margin-left:14px; font-weight:600; color:var(--muted)}
+    .cta{background:var(--gold); color:#111; padding:10px 14px; border-radius:10px; font-weight:700}
+
+    /* Hero */
+    .hero{display:grid; grid-template-columns:1fr 440px; gap:32px; align-items:center; padding:56px 0}
+    .hero-left h1{font-size:40px; margin:0 0 12px}
+    .hero-left p{color:var(--muted); margin:0 0 20px}
+    .hero-ctas{display:flex; gap:12px}
+    .btn{padding:12px 18px; border-radius:10px; font-weight:700}
+    .btn-primary{background:var(--gold)}
+    .btn-ghost{background:transparent; border:2px solid rgba(0,0,0,0.06)}
+    .hero-right{border-radius:var(--radius); overflow:hidden; box-shadow:var(--card-shadow)}
+    .hero-image{width:100%; height:100%; display:block}
+
+    /* Services */
+    .grid{display:grid; gap:20px}
+    .services{grid-template-columns:repeat(3,1fr); margin-top:30px}
+    .card{background:#fff; border-radius:12px; padding:18px; box-shadow:var(--card-shadow)}
+    .card h3{margin:6px 0}
+    .muted{color:var(--muted)}
+
+    /* Gallery */
+    .gallery-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:10px}
+    .gallery-grid img{width:100%; display:block; height:160px; object-fit:cover; border-radius:8px; cursor:pointer}
+
+    /* Packages */
+    .packages{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+    .price{font-size:18px; font-weight:800; color:var(--gold)}
+
+    /* Testimonials */
+    .testimonials{display:flex; gap:12px; overflow-x:auto; padding-bottom:6px}
+    .testimonial{min-width:260px; background:#fafafa; padding:16px; border-radius:12px}
+
+    /* Contact */
+    .contact-grid{display:grid; grid-template-columns:1fr 420px; gap:24px; align-items:start}
+    form input, form textarea{width:100%; padding:12px; border-radius:8px; border:1px solid rgba(0,0,0,0.08); margin-bottom:12px}
+    .map{border-radius:12px; overflow:hidden; box-shadow:var(--card-shadow)}
+
+    /* Footer */
+    footer{padding:28px 0; color:var(--muted)}
+
+    /* Responsive */
+    @media(max-width:1000px){
+      .hero{grid-template-columns:1fr;}
+      .services{grid-template-columns:repeat(2,1fr)}
+      .gallery-grid{grid-template-columns:repeat(3,1fr)}
+      .packages{grid-template-columns:repeat(2,1fr)}
+      .contact-grid{grid-template-columns:1fr}
+    }
+    @media(max-width:640px){
+      .services{grid-template-columns:1fr}
+      .gallery-grid{grid-template-columns:repeat(2,1fr)}
+      .packages{grid-template-columns:1fr}
+      .nav a{display:none}
+    }
+
+    /* Lightbox */
+    .lightbox{position:fixed; inset:0; background:rgba(0,0,0,0.85); display:none; align-items:center; justify-content:center; z-index:200}
+    .lightbox img{max-width:92%; max-height:86%; border-radius:8px}
+
+    /* small helpers */
+    .small{font-size:13px}
+    .center{display:flex; align-items:center; justify-content:center}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">EM</div>
+        <div>
+          <div style="font-weight:700">AURA</div>
+          <div class="small muted">Event Management & Décor</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#services">Services</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#packages">Packages</a>
+        <a href="#contact">Contact</a>
+        <a class="cta" href="#contact">Book Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-left">
+        <h1>We Create. You Celebrate.</h1>
+        <p class="muted">Premium decor & end-to-end event management for birthdays, weddings, anniversaries and corporate events. Beautiful design, flawless execution.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-ghost" href="#packages">View Packages</a>
+        </div>
+
+        <div style="margin-top:28px; display:flex; gap:14px;">
+          <div style="background:#fff; padding:10px 12px; border-radius:12px; box-shadow:var(--card-shadow);">
+            <div style="font-weight:800">50+</div>
+            <div class="small muted">Events Designed</div>
+          </div>
+          <div style="background:#fff; padding:10px 12px; border-radius:12px; box-shadow:var(--card-shadow);">
+            <div style="font-weight:800">2 yrs</div>
+            <div class="small muted">Experience</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <img class="hero-image" src="https://auraeventsuk.co.uk/cdn/shop/files/Aura_14_a3adc4bc-19bf-4ef7-91e5-edb2c7770b41.png?v=1731083090">
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <h2>Our Services</h2>
+      <div class="grid services">
+        <div class="card">
+          <h3>Birthday Decorations</h3>
+          <p class="muted">Personalized themes, balloon art, floral installations and kids' party styling.</p>
+        </div>
+        <div class="card">
+          <h3>Wedding Decor</h3>
+          <p class="muted">Mandap & stage design, centerpieces, lighting, and floral artistry for every aesthetic.</p>
+        </div>
+        <div class="card">
+          <h3>Anniversary Styling</h3>
+          <p class="muted">Intimate setups, memory walls, romantic lighting and luxurious table decor.</p>
+        </div>
+        <div class="card">
+          <h3>Proposal Event</h3>
+          <p class="muted">Brand-conscious stage design, product launch setups and professional event logistics.</p>
+        </div>
+        <div class="card">
+          <h3>Custom Planning</h3>
+          <p class="muted">End-to-end planning, vendor coordination, and on-day management.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" style="margin-top:36px">
+      <h2>Gallery</h2>
+      <div style="margin:12px 0; display:flex; gap:8px; flex-wrap:wrap">
+        <button class="btn small" onclick="filterGallery('all')">All</button>
+        <button class="btn small" onclick="filterGallery('wedding')">Weddings</button>
+        <button class="btn small" onclick="filterGallery('birthday')">Birthdays</button>
+        <button class="btn small" onclick="filterGallery('anniversary')">Anniversaries</button>
+        <button class="btn small" onclick="filterGallery('corporate')">Proposals</button>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid">
+        <!-- images include data-type for filtering -->
+        <img data-type="Wedding" src="https://i.pinimg.com/736x/82/63/d8/8263d89cfa2ae53ac36898d3499b0990.jpg" alt="wedding" onclick="openLightbox(this)">
+        <img data-type="Birthday" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSO8CuF8Q6xwlRCH8rxEFGtr8SmP7rcJBmR6Q&s" alt="birthday" onclick="openLightbox(this)">
+        <img data-type="Anniversary" src="https://cheetah.cherishx.com/uploads/1648622880_original.jpg" alt="anniversary" onclick="openLightbox(this)">
+        <img data-type="Proposal" src="https://cdn0.weddingwire.com/article/3271/original/1280/jpg/11723-6-proposal-decorations.jpeg" alt="corporate" onclick="openLightbox(this)">
+        <img data-type="Wedding" src="https://khushmag.com/Images/Services/Destinatopn-Snob-Summer-Weddings-Decor-Inspo-main-120230419124503.jpg" alt="wedding2" onclick="openLightbox(this)">
+        <img data-type="Birthday" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRVA80_LKOgg_OfWioVhnbRqpj0rth3uwt3VA&s" alt="birthday2" onclick="openLightbox(this)">
+        <img data-type="Anniversary" src="https://cdn.togetherv.com/dreamy-anniversary-themed-decor-1_1660554126.webp" alt="anniversary2" onclick="openLightbox(this)">
+        <img data-type="Proposal" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQad8WAV3xtpQoyL91GL03QdVktJnX0LJ7Pxw&s" alt="corporate2" onclick="openLightbox(this)">
+      </div>
+
+    </section>
+
+    <!-- PACKAGES -->
+    <section id="packages" style="margin-top:36px">
+      <h2>Packages & Pricing</h2>
+      <div class="packages" style="margin-top:18px">
+        <div class="card">
+          <h3>Basic</h3>
+          <div class="price">Starting ₹3,000</div>
+          <ul class="muted">
+            <li>Venue</li>
+            <li>Standard florals & balloons</li>
+            <li>6-hour setup</li>
+          </ul>
+          <a class="btn" href="#contact">Book Basic</a>
+        </div>
+        <div class="card">
+          <h3>Premium</h3>
+          <div class="price">Starting ₹15,000</div>
+          <ul class="muted">
+            <li>Full venue décor</li>
+            <li>Premium florals & lighting</li>
+            <li>10-hour setup + on-day manager</li>
+          </ul>
+          <a class="btn" href="#contact">Book Premium</a>
+        </div>
+        <div class="card">
+          <h3>Custom</h3>
+          <div class="price">Contact for pricing</div>
+          <ul class="muted">
+            <li>Fully bespoke design</li>
+            <li>Dedicated creative team</li>
+            <li>End-to-end planning</li>
+          </ul>
+          <a class="btn" href="#contact">Get Custom Quote</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section style="margin-top:36px">
+      <h2>What Our Clients Say</h2>
+      <div class="testimonials" style="margin-top:16px">
+        <div class="testimonial">
+          <div style="font-weight:700">Priya R.</div>
+          <div class="muted">“They turned our wedding into a fairytale. The attention to detail was impeccable.”</div>
+        </div>
+        <div class="testimonial">
+          <div style="font-weight:700">Amit S.</div>
+          <div class="muted">“Fast, professional and creative. Our corporate launch looked stunning.”</div>
+        </div>
+        <div class="testimonial">
+          <div style="font-weight:700">Nisha & Raj</div>
+          <div class="muted">“Amazing anniversary setup—romantic and tasteful.”</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" style="margin-top:36px">
+      <h2>Contact & Booking</h2>
+      <div class="contact-grid" style="margin-top:18px">
+        <div>
+          <form id="contactForm" onsubmit="submitForm(event)">
+            <input type="text" id="name" placeholder="Your name" required>
+            <input type="email" id="email" placeholder="Email" required>
+            <input type="tel" id="phone" placeholder="Phone" required>
+            <input type="date" id="eventDate" placeholder="Event date">
+            <input type="text" id="eventType" placeholder="Event type (wedding, birthday...)" required>
+            <textarea id="message" rows="4" placeholder="Tell us about your event & budget"></textarea>
+            <div style="display:flex; gap:8px">
+              <button class="btn btn-primary" type="submit">Send Enquiry</button>
+              <a class="btn" id="whatsappLink" target="_blank" href="https://wa.me/917619494951?text=Hi%20I%27m%20interested%20in%20your%20event%20services">Chat on WhatsApp</a>
+            </div>
+          </form>
+
+          <div style="margin-top:12px; color:var(--muted)">
+            <div><strong>Phone:</strong> <a href="tel:+917619494951">+917619494951</a></div>
+            <div><strong>Email:</strong> <a href="mailto:auraevents@gmail.com">auraevent@gmail.com</a></div>
+            <div><strong>Address:</strong> Bangalore</div>
+          </div>
+        </div>
+    </section>
+
+    <!-- LIGHTBOX -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()"><img id="lightboxImg" src="" alt=""></div>
+
+  </main>
+
+  <footer class="container">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap">
+      <div>
+        <div style="font-weight:700">AURA</div>
+        <div class="small muted">Premium event management & décor</div>
+      </div>
+      <div class="small muted">© <span id="year"></span> AURA Event management and Decor. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Gallery filter
+    function filterGallery(type){
+      const imgs = document.querySelectorAll('#galleryGrid img');
+      if(type==='all'){
+        imgs.forEach(i=>i.style.display='block');
+        return;
+      }
+      imgs.forEach(i=>{
+        i.style.display = (i.getAttribute('data-type')===type)?'block':'none';
+      });
+    }
+
+    // Lightbox
+    function openLightbox(el){
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lightboxImg');
+      lbImg.src = el.src;
+      lb.style.display = 'flex';
+    }
+    function closeLightbox(){
+      const lb = document.getElementById('lightbox');
+      lb.style.display = 'none';
+      document.getElementById('lightboxImg').src = '';
+    }
+
+    // Contact form: simple mailto + whatsapp prefill
+    function submitForm(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const date = document.getElementById('eventDate').value;
+      const type = document.getElementById('eventType').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      // Prefill WhatsApp message
+      const waMsg = encodeURIComponent(`Hi, I am ${name}. I'm interested in ${type} services on ${date || 'TBD'}. My phone: ${phone}. Message: ${message}`);
+      const waNumber = '917619494951';
+      <a href="https://wa.me/917619494951" target="_blank">Chat with us on WhatsApp</a>
+
+      window.open(waHref, '_blank');
+
+      // Also open mailto as fallback
+      const subject = encodeURIComponent(`${type} enquiry from ${name}`);
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nPhone: ${phone}\nDate: ${date}\nType: ${type}\nMessage:\n${message}`);
+      window.location.href = `mailto:auraevent@gmail.com subject=${subject}&body=${body}`;
+    }
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', function(e){
+        const href = this.getAttribute('href');
+        if(href.length>1){
+          e.preventDefault();
+          document.querySelector(href).scrollIntoView({behavior:'smooth'});
+        }
+      })
+    });
+
+    // Simple accessibility: close lightbox with Esc
+    document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeLightbox(); });
+  </script>
+
+  <!-- JSON-LD LocalBusiness schema (replace details) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "AURA Event Management and Decor",
+    "image": "https://images.unsplash.com/photo-1542317854-4f7c2a0f3f7b?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=0b6c9f6f2d75c6a6ce1f6f8d6a9c0e2a",
+    "@id": "",
+    "url": "",
+    "telephone": "+917619494951",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "#123",
+      "addressLocality": "Bangalore",
+      "addressRegion": "Karnataka",
+      "postalCode": "560026",
+      "addressCountry": "INDIA"
+    },
+    "openingHoursSpecification": [{
+      "@type":"OpeningHoursSpecification",
+      "dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+      "opens":"09:00",
+      "closes":"20:00"
+    }]
+  }
+  </script>
+</body>
+</html>
